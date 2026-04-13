@@ -1,0 +1,24 @@
+from selenium.webdriver.support import expected_conditions
+from selenium.webdriver.support.wait import WebDriverWait
+
+
+class BasePage:
+
+    def __init__(self, driver):
+        self.driver = driver
+
+    def find_elements(self, locator):
+        return self.driver.find_elements(*locator)
+
+    def wait_element_visibility(self, locator):
+        element = WebDriverWait(self.driver, 30).until(expected_conditions.visibility_of_element_located(locator))
+        return element
+
+    def wait_element_presence(self, locator):
+        element = WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located(locator))
+        return element
+
+    def wait_element_clickable(self, locator):
+        element = WebDriverWait(self.driver, 30).until(expected_conditions.element_to_be_clickable(locator))
+        return element
+
